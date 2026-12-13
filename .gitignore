@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build outputs & TypeScript incremental info
+dist/
+build/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded media & local database files
+server/uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & caches
+*.log
+npm-debug.log*
+.vite/
+.cache/
+coverage/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local agent/design-tool directories
+.agent/
+.agents/
+skills-lock.json
+.impeccable/
+.hallmark/

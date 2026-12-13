@@ -1,0 +1,21 @@
+html, body { overflow-x: clip; }
+.dusk-admin { min-height: 100dvh; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); scrollbar-color: var(--color-muted) var(--color-paper); }
+.dusk-admin *, .dusk-admin *::before, .dusk-admin *::after { box-sizing: border-box; }
+.dusk-admin ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+.dusk-admin :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.dusk-admin a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.dusk-admin h1, .dusk-admin h2, .dusk-admin h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 500); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.dusk-admin h1 { max-width: 24ch; font-size: var(--text-display); }
+.dusk-admin h2 { max-width: 34ch; font-size: var(--text-section); }
+.dusk-admin h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.25; }
+.dusk-admin p { margin: 0; text-wrap: pretty; }
+.dusk-admin img, .dusk-admin video { max-width: 100%; height: auto; display: block; }
+.dusk-admin svg { display: block; }
+.dusk-admin [hidden] { display: none !important; }
+.dusk-admin button, .dusk-admin input, .dusk-admin select, .dusk-admin textarea { font: inherit; }
+.dusk-admin .num { font-variant-numeric: tabular-nums; }
+@media (max-width: 60rem) { .dusk-admin { --gutter: 24px; --gap-columns: 20px; } }
+@media (max-width: 40rem) { .dusk-admin { --gutter: 16px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .dusk-admin *, .dusk-admin *::before, .dusk-admin *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Category {
+  CAR
+  MOTO
+  APARTMENT
+  VILLA
+}
+
+model Listing {
+  id           String   @id @default(uuid())
+  category     Category
+  title        String
+  slug         String   @unique
+  neighborhood String   // "Guéliz", "Palmeraie", "Hivernage", "Amelkis"
+  pricePerDay  Int      // MAD
+  description  String   @db.Text
+  images        String[] // [0] = Cover photo, [1..n] = Gallery photos
+  videos        String[] @default([])
+  attributes    Json     // Distinct specs per category (validated by Zod)
+  features      String[] // Distinct feature badges/amenities
+  tags          String[] @default([])
+  latitude      Float?
+  longitude     Float?
+  locationLabel String?
+  isFeatured    Boolean  @default(false)
+  isAvailable   Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  inquiries    Inquiry[]
+  views        PageView[]
+
+  @@index([category, isAvailable])
+}
+
+model PromoCode {
+  id            String    @id @default(uuid())
+  code          String    @unique
+  discountType  String    @default("PERCENT") // "PERCENT" | "FIXED_MAD"
+  discountValue Int
+  minOrderMad   Int?
+  maxUses       Int?
+  usedCount     Int       @default(0)
+  category      Category?
+  expiresAt     DateTime?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+
+  @@index([code, isActive])
+}
+
+model PageView {
+  id        String   @id @default(uuid())
+  path      String
+  listingId String?
+  listing   Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  visitorId String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([listingId, createdAt])
+}
+
+model Inquiry {
+  id             String    @id @default(uuid())
+  listingId      String?
+  listing        Listing?  @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  listingTitle   String?
+  category       Category?
+  fullName       String
+  email          String
+  phone          String
+  startDate      String?
+  endDate        String?
+  pickupLocation String?
+  message        String?   @db.Text
+  status         String    @default("NEW")
+  createdAt      DateTime  @default(now())
+
+  @@index([createdAt])
+}
